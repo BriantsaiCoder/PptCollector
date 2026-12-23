@@ -1,4 +1,6 @@
 name: Desktop CI
+# 交付程式以此標題核對這個 run 實際測試的 commit。
+run-name: CI ${{ github.sha }}
 
 on:
   pull_request:
