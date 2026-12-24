@@ -32,6 +32,19 @@ npm run build
 
 App 使用 Rust + Tauri 管理視窗、搜尋和匯出。`engine/` 是隨 App 打包的 Open XML 讀檔與合併元件，使用者不必另外安裝 .NET 或 PowerPoint 就能執行搜尋和匯出。請以 PowerPoint 檢查匯出檔。程式不需要連線即可處理簡報。
 
+### 執行測試
+
+先完成上面的建置，再執行與 CI 相同的檢查：
+
+```sh
+cargo fmt --check
+node --check web/app.js
+node --check scripts/build-engine.mjs
+cargo test --locked --bin ppt-collector
+```
+
+免安裝版的測試只在 Windows 執行，會啟動 `engine/publish/` 內的簡報處理元件，所以要先建置。測試實際的更新 ZIP 時，把環境變數 `PPTCOLLECTOR_PORTABLE_TEST_ZIP` 設為 `-portable-update.zip` 的路徑，沒有設定就略過該項內容。
+
 ### 測試更新套件
 
 預設建置不啟用線上更新。用 Tauri 建置覆寫設定指定版號、固定 HTTPS 測試清單網址和測試公鑰（`plugins.updater.endpoints`、`plugins.updater.pubkey`）。每個更新檔必須用對應金鑰及該檔案內嵌的版號簽章。Windows 安裝版和 macOS 可用 Tauri 的 `bundle.createUpdaterArtifacts: true` 產生更新檔與簽章。啟用 macOS 發行更新前，須完成簽署、公證和實際升級驗證。
