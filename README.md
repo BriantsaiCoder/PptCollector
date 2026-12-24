@@ -34,7 +34,7 @@ App 使用 Rust + Tauri 管理視窗、搜尋和匯出。`engine/` 是隨 App �
 
 ### 執行測試
 
-先完成上面的建置，再執行與 CI 相同的檢查：
+先完成上面的建置，再執行 CI 也會跑的檢查：
 
 ```sh
 cargo fmt --check
