@@ -123,9 +123,11 @@ function drawResults() {
     : state.folder ? "輸入關鍵字後，按「搜尋投影片」" : "先選資料夾，再輸入關鍵字";
   // 只有一個關鍵字時兩種模式結果相同，不必建議切換。
   const canSwitchToAny = state.terms.length > 1 && radios.some(radio => radio.checked && radio.value === "all");
-  const noResultHint = canSwitchToAny ? "試試其他關鍵字，或切換成「任一符合」。" : "試試其他關鍵字。";
-  byId("empty-hint").textContent = state.scan ? noResultHint : "命中的投影片會顯示來源、頁碼及文字片段。";
   const issues = state.scan?.issues || [];
+  const noResultHint = state.scan?.files === 0 && !issues.length
+    ? "資料夾內沒有 .pptx 簡報，請改選其他資料夾。"
+    : canSwitchToAny ? "試試其他關鍵字，或切換成「任一符合」。" : "試試其他關鍵字。";
+  byId("empty-hint").textContent = state.scan ? noResultHint : "命中的投影片會顯示來源、頁碼及文字片段。";
   byId("issues").hidden = !issues.length;
   byId("issues").open = false;
   byId("issue-summary").textContent = `${issues.length} 個項目未能讀取，結果可能不完整`;
