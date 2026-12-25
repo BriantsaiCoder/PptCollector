@@ -117,7 +117,7 @@ function drawResults() {
   byId("toggle").hidden = !found.length;
   byId("result-summary").textContent = state.scan
     ? `搜尋 ${state.scan.files} 份簡報 · 找到 ${found.length} 張${state.scan.legacy ? ` · 略過 ${state.scan.legacy} 份舊版 .ppt` : ""}`
-    : "可在匯出前勾選要保留的投影片。";
+    : "搜尋結果會預設全選，匯出前可取消勾選不需要的投影片。";
   byId("empty-title").textContent = state.scan ? "找不到符合的投影片" : "先選資料夾，再輸入關鍵字";
   byId("empty-hint").textContent = state.scan ? "試試其他關鍵字，或切換成「任一符合」。" : "命中的投影片會顯示來源、頁碼及文字片段。";
   const issues = state.scan?.issues || [];
