@@ -118,7 +118,9 @@ function drawResults() {
   byId("result-summary").textContent = state.scan
     ? `搜尋 ${state.scan.files} 份簡報 · 找到 ${found.length} 張${state.scan.legacy ? ` · 略過 ${state.scan.legacy} 份舊版 .ppt` : ""}`
     : "搜尋結果會預設全選，匯出前可取消勾選不需要的投影片。";
-  byId("empty-title").textContent = state.scan ? "找不到符合的投影片" : "先選資料夾，再輸入關鍵字";
+  byId("empty-title").textContent = state.scan
+    ? "找不到符合的投影片"
+    : state.folder ? "輸入關鍵字後，按「搜尋投影片」" : "先選資料夾，再輸入關鍵字";
   // 只有一個關鍵字時兩種模式結果相同，不必建議切換。
   const canSwitchToAny = state.terms.length > 1 && radios.some(radio => radio.checked && radio.value === "all");
   const noResultHint = canSwitchToAny ? "試試其他關鍵字，或切換成「任一符合」。" : "試試其他關鍵字。";
