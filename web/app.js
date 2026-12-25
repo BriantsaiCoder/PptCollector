@@ -111,6 +111,7 @@ function drawChips() {
 
 function drawResults() {
   const found = state.scan?.hits || [];
+  const scanning = state.phase === "search" || state.phase === "cancel";
   byId("empty").hidden = found.length > 0;
   byId("table-wrap").hidden = !found.length;
   byId("pages").hidden = found.length <= PAGE_SIZE;
@@ -118,9 +119,11 @@ function drawResults() {
   byId("result-summary").textContent = state.scan
     ? `搜尋 ${state.scan.files} 份簡報 · 找到 ${found.length} 張${state.scan.legacy ? ` · 略過 ${state.scan.legacy} 份舊版 .ppt` : ""}`
     : "搜尋結果會預設全選，匯出前可取消勾選不需要的投影片。";
-  byId("empty-title").textContent = state.scan
-    ? "找不到符合的投影片"
-    : state.folder ? "輸入關鍵字後，按「搜尋投影片」" : "先選資料夾，再輸入關鍵字";
+  byId("empty-title").textContent = scanning
+    ? "正在搜尋投影片…"
+    : state.scan
+      ? "找不到符合的投影片"
+      : state.folder ? "輸入關鍵字後，按「搜尋投影片」" : "先選資料夾，再輸入關鍵字";
   // 只有一個關鍵字時兩種模式結果相同，不必建議切換。
   const canSwitchToAny = state.terms.length > 1 && radios.some(radio => radio.checked && radio.value === "all");
   const issues = state.scan?.issues || [];
@@ -311,8 +314,8 @@ byId("search-form").addEventListener("submit", async event => {
   if (state.phase || !state.folder) return;
   commitTerm();
   if (!state.terms.length) return;
-  resetResults();
   state.phase = "search";
+  resetResults();
   byId("progress").removeAttribute("value");
   byId("progress-label").textContent = "正在讀取資料夾…";
   byId("progress-box").hidden = false;
@@ -321,14 +324,13 @@ byId("search-form").addEventListener("submit", async event => {
     const requireAll = radios.some(radio => radio.checked && radio.value === "all");
     state.scan = await invoke("search", { terms: state.terms, requireAll });
     state.selected = new Set(state.scan.hits.map(hit => hit.id));
-    drawResults();
   } catch (error) {
     notify(errorText(error) === "已取消" ? "搜尋已取消。" : errorText(error),
       errorText(error) === "已取消" ? "" : "error");
   } finally {
     state.phase = "";
     byId("progress-box").hidden = true;
-    updateSelection();
+    drawResults();
   }
 });
 
